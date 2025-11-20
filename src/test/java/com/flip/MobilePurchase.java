@@ -12,12 +12,19 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Optional;
+import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
 
 
 public class MobilePurchase {
+	@DataProvider(name="mobile")
+	public Object[][]mobileName() {
+	return new Object[][] {{"realme"}};
+	}
 	
 	static long start;
 	static WebDriver driver;
@@ -27,9 +34,6 @@ public class MobilePurchase {
 
 		WebDriverManager.chromedriver().setup();
 driver = new ChromeDriver();
-driver.get("https://www.flipkart.com/");
-driver.manage().window().maximize();
-driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 	
 	}
    @AfterClass
@@ -47,14 +51,24 @@ driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
    long end = System.currentTimeMillis();
    System.out.println("Execution time: " + (end - start) + " ms");
 }
-   @Test(priority = 1)
-   public void login() {
+   @Parameters("URL")
+@Test
+
+public void browser(@Optional("https://www.flipkart.com") String url) {
+System.out.println("method 1");
+   driver.get(url);
+   driver.manage().window().maximize();
+   driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+   }
+   
+   @Test(priority = 2,dataProvider="mobile")
+   public void login(String url) {
 	   try {
 		   driver.findElement(By.xpath("//button[contains(text(),'✕')]")).click();
 	   	   }catch(Exception e) {
 	   		   
 	   	   }
-	   System.out.println("method 1");
+	   System.out.println("method 2");
 WebElement searchBox = driver.findElement(By.name("q"));
 searchBox.sendKeys("realme",Keys.ENTER);
 	   
@@ -67,18 +81,18 @@ searchBox.sendKeys("realme",Keys.ENTER);
 	   		   
 	   	   }
 	     
-	   System.out.println("method 2");   
-	 }
-   @Test(priority = 2,groups="smoke")
-   public void getproduct() {
 	   System.out.println("method 3");   
 	 }
    @Test(priority = 4,groups="smoke")
-   public void windowshandling() {
+   public void getproduct() {
 	   System.out.println("method 4");   
 	 }
-   @Test(priority = 5)
-   public void validation() {
+   @Test(priority = 5,groups="smoke")
+   public void windowshandling() {
 	   System.out.println("method 5");   
+	 }
+   @Test(priority = 6)
+   public void validation() {
+	   System.out.println("method 6");   
 	 }
 }

@@ -5,15 +5,11 @@
     <classes>
       <class name="com.flip.MobilePurchase">
         <methods>
-          <include name="validation"/>
-          <include name="login"/>
+          <include name="login" invocation-numbers="0"/>
           <include name="browserlaunch"/>
-          <include name="getproduct"/>
-          <include name="windowshandling"/>
           <include name="endTime"/>
           <include name="startTime"/>
           <include name="browserQuit"/>
-          <include name="search"/>
         </methods>
       </class> <!-- com.flip.MobilePurchase -->
     </classes>
